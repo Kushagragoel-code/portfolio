@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kushagra Goel — Full-stack developer</title>
+  <meta name="description" content="Kushagra Goel — full-stack developer and competitive programmer. Open to SDE internships." />
+  <meta name="theme-color" content="#070504" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ff9a2e'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='900' font-size='13' text-anchor='middle' fill='%23070504'%3EKG%3C/text%3E%3C/svg%3E" />
+  <!-- the loader paints before the 3D bundle arrives -->
+  <style>
+    .loader { position: fixed; inset: 0; z-index: 100; background: #070504; color: #f6ead9;
+      font: 12px/1.5 "JetBrains Mono Variable", ui-monospace, Menlo, monospace; letter-spacing: 0.04em;
+      display: grid; grid-template-rows: auto 1fr auto; padding: clamp(18px, 2.4vw, 36px); overflow: hidden;
+      clip-path: inset(0 0 0 0); transition: clip-path 1.3s cubic-bezier(0.76, 0, 0.24, 1); }
+    .loader.is-gone { clip-path: inset(0 0 100% 0); pointer-events: none; }
+    .loader__rain { position: absolute; inset: -20% 0 0; opacity: 0.22; pointer-events: none;
+      background: repeating-linear-gradient(100deg, transparent 0 46px, rgba(255,154,46,0.35) 46px 47px, transparent 47px 93px);
+      background-size: 100% 180px; animation: ldRain 0.5s linear infinite;
+      mask-image: linear-gradient(180deg, transparent, #000 40%, #000 70%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%, #000 70%, transparent); }
+    @keyframes ldRain { to { background-position: -30px 180px; } }
+    .loader__top { position: relative; display: flex; justify-content: space-between; text-transform: uppercase; color: #b9a58e; font-size: 11px; letter-spacing: 0.12em; }
+    .loader__top b { color: #ff9a2e; font-weight: 500; }
+    .loader__mid { position: relative; align-self: end; padding-bottom: clamp(24px, 6vh, 64px); }
+    .loader__step { text-transform: uppercase; letter-spacing: 0.14em; font-size: 11px; color: #b9a58e; margin: 0 0 18px; min-height: 1.5em; }
+    .loader__step span { color: #ff9a2e; }
+    .loader__count { margin: 0; font: 640 clamp(96px, 22vw, 320px)/0.8 "Unbounded Variable", "Arial Black", sans-serif; letter-spacing: -0.05em;
+      color: #f6ead9; text-shadow: 0 0 80px rgba(255,140,40,0.25); font-variant-numeric: tabular-nums; }
+    .loader__count sup { font-size: 0.2em; color: #ff9a2e; vertical-align: top; margin-left: 0.1em; letter-spacing: 0; }
+    .loader__bar { position: relative; height: 1px; margin-top: clamp(20px, 4vh, 40px); background: rgba(246,234,217,0.14); }
+    .loader__bar i { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); background: #ff9a2e; box-shadow: 0 0 14px #ff9a2e; }
+    .loader__enter { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px;
+      opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+    .loader.is-ready .loader__enter { opacity: 1; transform: none; pointer-events: auto; }
+    .loader__enter button { font: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
+      border-radius: 999px; padding: 15px 24px; display: inline-flex; align-items: center; gap: 12px; transition: background 0.35s, color 0.35s, border-color 0.35s, box-shadow 0.35s; }
+    .loader__on { background: #ff9a2e; color: #070504; border: 1px solid #ff9a2e; box-shadow: 0 0 36px rgba(255,154,46,0.4); }
+    .loader__on:hover, .loader__on:focus-visible { background: transparent; color: #f6ead9; outline: none; }
+    .loader__off { background: none; color: #b9a58e; border: 1px solid rgba(246,234,217,0.2); }
+    .loader__off:hover, .loader__off:focus-visible { color: #f6ead9; border-color: #ff9a2e; outline: none; }
+    .loader__hint { color: #7c6a58; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; margin: 0; }
+    .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .eq i { width: 2px; height: 100%; background: currentColor; animation: eq 0.9s ease-in-out infinite alternate; }
+    .eq i:nth-child(2) { animation-delay: -0.3s; } .eq i:nth-child(3) { animation-delay: -0.6s; } .eq i:nth-child(4) { animation-delay: -0.15s; }
+    @keyframes eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+    .eq i { transform-origin: bottom; }
+    @media (prefers-reduced-motion: reduce) { .loader__rain, .eq i { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader__rain" aria-hidden="true"></div>
+    <div class="loader__top"><span><b>KG</b> · Kushagra Goel</span><span>night city · loading</span></div>
+    <div class="loader__mid">
+      <p class="loader__step" id="ldStep"><span>›</span> wiring the grid</p>
+      <p class="loader__count"><span id="ldNum">000</span><sup>%</sup></p>
+      <div class="loader__bar"><i></i></div>
+    </div>
+    <div class="loader__enter">
+      <button class="loader__on" id="ldSound" type="button"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>enter with sound</button>
+      <button class="loader__off" id="ldSilent" type="button">enter in silence</button>
+      <p class="loader__hint">headphones on · rain, wind, neon</p>
+    </div>
+  </div>
+  <canvas id="city" class="city" aria-hidden="true"></canvas>
+  <div class="grade" aria-hidden="true"></div>
+
+  <!-- ── Top bar ── -->
+  <header class="top" data-ui>
+    <a class="mark" href="#top" aria-label="Kushagra Goel — home">
+      <span class="mark__dot">KG</span>
+      <span class="mark__name">Kushagra Goel</span>
+    </a>
+    <p class="chapter"><b id="chapNum">00</b><span class="chapter__line"></span><span id="chapName">the city</span></p>
+    <div class="top__right">
+      <span class="status"><i></i>open to SDE internships</span>
+      <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd__label">sound off</span></button>
+      <button class="menu" type="button" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ── Front screen ── -->
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow" data-ui><span class="tick"></span><span id="clock">02:14</span> · night shift</p>
+        <h1 class="title" aria-label="Kushagra Goel">
+          <span class="title__row"><span class="title__word">KUSHAGRA</span></span>
+          <span class="title__row"><span class="title__word">GOEL</span></span>
+        </h1>
+        <p class="lede" data-ui>
+          <span class="amber">&gt;</span> Full-stack developer. I build the routes<br />
+          between people and code — and make them fast.
+        </p>
+      </div>
+
+      <div class="cue" data-ui>
+        <span>scroll to ride</span>
+        <span class="cue__line"><i></i></span>
+      </div>
+    </section>
+
+    <!-- ── The ride: scroll length for the dive and the avenue ── -->
+    <section class="track" aria-hidden="true"></section>
+  </main>
+
+  <!-- ── The street: every stop, where you are, what's still ahead ── -->
+  <nav class="rail" aria-label="Stops on the avenue" data-ui>
+    <p class="rail__next" id="railNext"></p>
+    <ol class="rail__list" id="rail"></ol>
+    <button class="rail__enter btn" id="railEnter" type="button" hidden></button>
+  </nav>
+  <p class="sr-only" id="srStop" aria-live="polite"></p>
+
+  <!-- ── Section panel: opens over the street ── -->
+  <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" hidden>
+    <div class="panel__scrim" data-close></div>
+    <article class="panel__sheet" data-lenis-prevent>
+      <header class="panel__head">
+        <p class="panel__kicker"><b id="panelNum">01</b> / 05 <span class="panel__dot">·</span> <span id="panelKicker">projects</span></p>
+        <button class="panel__close" type="button" data-close>back to the street <kbd>esc</kbd></button>
+      </header>
+      <h2 class="panel__title" id="panelTitle">PROJECTS</h2>
+      <div class="panel__body" id="panelBody"></div>
+    </article>
+  </div>
+
+  <button class="skip" id="skip" type="button">skip intro</button>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
